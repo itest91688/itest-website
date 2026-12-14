@@ -8,6 +8,16 @@
   <title>iTEST | Engineering, Testing & Development Support</title>
   <link rel="icon" href="assets/itest-logo.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .contact-email { margin: 1rem 0; }
+    .contact-email a, .footer-email a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .security-notice { padding: 2.25rem 1.25rem; background: #f2f4f8; color: #17223d; }
+    .security-notice-inner { max-width: 1100px; margin: 0 auto; border-left: 4px solid #253d79; padding: .25rem 0 .25rem 1.25rem; }
+    .security-notice h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+    .security-notice p { margin: .45rem 0; line-height: 1.65; }
+    .security-notice a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .security-notice [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -161,8 +171,26 @@
         <div class="contact-panel">
           <p class="contact-panel-title" data-i18n="contact_panel_title">iTEST · Engineering consultancy</p>
           <p data-i18n="contact_panel_text">Serving engineering projects in Mexico.</p>
-          <p class="contact-placeholder" data-i18n="contact_placeholder">Add your business email and contact details before publishing.</p>
+          <p class="contact-email">
+            <span data-email-label="en">Email: </span><span data-email-label="fr" hidden>Courriel : </span>
+            <a href="mailto:info@itest.com.mx">info@itest.com.mx</a>
+          </p>
           <a class="button button-light" href="mailto:info@itest.com.mx" id="emailButton" data-i18n="contact_button">Contact iTEST <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="security-notice" aria-labelledby="securityNoticeTitle">
+      <div class="security-notice-inner">
+        <div data-security-lang="en">
+          <h2 id="securityNoticeTitle">Important security notice</h2>
+          <p>At iTest, we never call customers to request personal information.</p>
+          <p>If you have any questions about our website or notice any suspicious activity related to iTest, please contact us at <a href="mailto:info@itest.com.mx">info@itest.com.mx</a>.</p>
+        </div>
+        <div data-security-lang="fr" hidden>
+          <h2>Avis de sécurité important</h2>
+          <p>Chez iTest, nous n'appelons jamais nos clients pour leur demander des renseignements personnels.</p>
+          <p>Si vous avez des questions concernant notre site Web ou si vous remarquez une activité suspecte liée à iTest, veuillez nous contacter à <a href="mailto:info@itest.com.mx">info@itest.com.mx</a>.</p>
         </div>
       </div>
     </section>
@@ -172,9 +200,35 @@
     <div class="container footer-inner">
       <img src="assets/itest-logo.webp" alt="iTEST logo">
       <p data-i18n="footer_line">Independent Mechanical & Automotive Engineering Consultancy</p>
+      <p class="footer-email"><a href="mailto:info@itest.com.mx">info@itest.com.mx</a></p>
       <span>© <span id="year"></span> iTEST. <span data-i18n="footer_rights">All rights reserved.</span></span>
     </div>
   </footer>
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const languageButtons = document.querySelectorAll('.lang-btn');
+      const securityNotices = document.querySelectorAll('[data-security-lang]');
+      const emailLabels = document.querySelectorAll('[data-email-label]');
+
+      function updateAddedTranslations(language) {
+        securityNotices.forEach(function (notice) {
+          notice.hidden = notice.dataset.securityLang !== language;
+        });
+        emailLabels.forEach(function (label) {
+          label.hidden = label.dataset.emailLabel !== language;
+        });
+      }
+
+      languageButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          updateAddedTranslations(button.dataset.lang);
+        });
+      });
+
+      const activeButton = document.querySelector('.lang-btn.active');
+      updateAddedTranslations(activeButton ? activeButton.dataset.lang : 'en');
+    })();
+  </script>
 </body>
 </html>

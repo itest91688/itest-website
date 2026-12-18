@@ -1,17 +1,17 @@
-# iTEST Website — Setup & Hosting Guide
+# itest Website — Setup & Hosting Guide
 
-This is a responsive, bilingual (English/French) static website for iTEST.
+This is a responsive, bilingual (English/French) static website for itest.
 
 ## Files
 - `index.html` — website content and structure
 - `styles.css` — layout, colors, typography and responsive styling
 - `script.js` — EN/FR language selector and mobile navigation
-- `assets/itest-logo.webp` — supplied iTEST logo
+- `assets/itest-logo.webp` — supplied itest logo
 
 ## Before publishing
-1. Open `index.html` and replace `REPLACE_WITH_YOUR_EMAIL` in the `mailto:` link with the real business email address.
-2. In the contact panel, replace the reminder text with your approved business email, phone number, or other contact details.
-3. Review every service description and confirm it accurately reflects the services you are ready to offer.
+1. Confirm that `info@itest.com.mx` is the correct public contact address.
+2. Review every service description and confirm it accurately reflects the services you are ready to offer.
+3. The professional experience section currently lists organization names only. Obtain any required permissions before adding third-party logos or implying endorsement.
 4. If you have approved project photographs, replace or supplement the abstract hero graphic. Do not publish customer, vehicle, facility or prototype images without permission.
 5. Update the page title and meta description if you want a different search-engine positioning.
 
@@ -61,7 +61,7 @@ Official guide: https://developers.cloudflare.com/pages/configuration/custom-dom
 Edit the HTML, CSS or JavaScript files, then upload/commit the changes to the GitHub repository. GitHub Pages or Cloudflare Pages will publish the updated static site automatically.
 
 ## Current limitations / future improvements
-- The contact email is a placeholder until you add your real business email.
+- The contact email is set to info@itest.com.mx.
 - This is a static website; it does not include a server-side contact form, CRM, analytics or a content-management system.
 - Google Fonts are loaded from Google Fonts when a visitor has internet access. The site still has fallback fonts if that service is unavailable.
 - Add a privacy notice and cookie/analytics disclosures if you later add analytics, tracking, embedded third-party tools or forms that collect personal information.
